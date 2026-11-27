@@ -3,56 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/jpeg" href="gosvg-logo-2.jpg">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>SVG-UID Ecosystem</title>
+  <title>SVG UID SANDBOX</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
   <style>
-    :root{--navy:#10264b;--blue:#3478d4;--blue-dark:#285b96;--line:#dbe3ef;--muted:#5d6878;--surface:#fff;--page:#f7f9fc;--shadow:0 5px 18px rgba(24,50,85,.06)}
+    :root{--navy:#10264b;--blue:#3478d4;--line:#dbe3ef;--muted:#5d6878;--page:#f7f9fc;--shadow:0 5px 18px rgba(24,50,85,.06)}
     *{box-sizing:border-box}
     body{margin:0;background:radial-gradient(circle at 8% 18%,#eaf4ff 0,transparent 24%),radial-gradient(circle at 92% 35%,#f0eaff 0,transparent 22%),var(--page);color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    .site-header{position:relative;z-index:10;display:block;width:100%;min-height:94px;background:linear-gradient(110deg,#2a5b92,#3269a7);color:#fff}
-    .brand{max-width:1440px;margin:auto;min-height:94px;padding:14px 28px;display:flex;align-items:center;gap:20px}
-    .brand img{width:66px;height:66px;border-radius:18px;object-fit:cover;border:1px solid rgba(255,255,255,.4)}
-    .brand h1{font-size:25px;line-height:1.15;margin:0 0 8px;letter-spacing:.01em}
-    .brand p{margin:0;color:#dceaff;font-size:16px;font-weight:700}
-    main{max-width:1440px;margin:auto;padding:28px;display:flex;flex-direction:column}
-    .section{margin-bottom:26px}
-    .identity-section{order:1}.infra-section{order:2}.auth-section{order:3}.split{order:4}.environment-section{order:5}
-    .section-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:17px;font-weight:800;white-space:nowrap}
-    .section-title::after{content:"";height:1px;flex:1;margin-left:5px;background:linear-gradient(90deg,#cdd9e9 0%,rgba(205,217,233,0) 100%)}
+    .site-header{min-height:94px;background:linear-gradient(110deg,#2a5b92,#3269a7);color:#fff}
+    .brand{width:min(1440px,100%);min-height:94px;margin:auto;padding:14px 28px;display:flex;align-items:center;gap:20px}
+    .brand img{width:66px;height:66px;border:1px solid rgba(255,255,255,.4);border-radius:18px;object-fit:cover}
+    .brand h1{margin:0 0 8px;font-size:25px;line-height:1.15}.brand p{margin:0;color:#dceaff;font-size:16px;font-weight:700}.brand .version{margin-top:4px;font-size:12px;font-weight:600}
+    main{width:min(1440px,100%);margin:auto;padding:28px}.section{margin-bottom:26px}
+    .section-title{margin:0 0 14px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;white-space:nowrap}
+    .section-title::after{height:1px;flex:1;margin-left:5px;background:linear-gradient(90deg,#cdd9e9,transparent);content:""}
     .section-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#e8f3ff,#dceaff);color:#2874d5;box-shadow:0 3px 9px rgba(40,116,213,.12)}
-    .section-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .section-icon svg,.environment-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-    .service-card{position:relative;overflow:hidden;min-height:160px;padding:20px 18px 17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff 65%,#f9fbff);box-shadow:var(--shadow);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:.22s ease}
-    .service-card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--icon,#3478d4);opacity:0;transition:.22s ease}
-    .service-card:hover{border-color:#86afe6;transform:translateY(-3px);box-shadow:0 13px 28px rgba(24,50,85,.12)}
-    .service-card:hover::before{opacity:1}
-    .card-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
-    .service-icon{flex:0 0 48px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--icon-bg,#eef5ff);color:var(--icon,#3478d4);font-size:23px;font-weight:800;overflow:hidden}
-    .service-icon img{width:100%;height:100%;padding:5px;object-fit:contain}
-    .service-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .service-icon.brand-logo{background:transparent;border-radius:0}
-    .service-icon.brand-logo svg{width:38px;height:38px}
-    .service-card h3{margin:0;font-size:16px;line-height:1.25}
-    .service-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
-    .card-link{align-self:flex-end;margin-top:auto;display:inline-flex;align-items:center;gap:5px;color:#2872c8;font-size:13px;font-weight:750;line-height:1.2}
-    .card-link::after{content:"↗";font-size:13px}
-    .service-card:hover .card-link{color:#1557a5;text-decoration:underline}
+    .service-card{position:relative;min-height:160px;padding:20px 18px 17px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff 65%,#f9fbff);box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:.22s ease}
+    .service-card::before{position:absolute;inset:0 auto 0 0;width:3px;background:var(--icon,var(--blue));content:"";opacity:0;transition:.22s ease}
+    .service-card:hover{border-color:#86afe6;box-shadow:0 13px 28px rgba(24,50,85,.12);transform:translateY(-3px)}.service-card:hover::before{opacity:1}
+    .card-top{margin-bottom:14px;display:flex;align-items:center;gap:13px}.service-icon{width:48px;height:48px;flex:0 0 48px;border-radius:12px;display:grid;place-items:center;background:var(--icon-bg,#eef5ff);color:var(--icon,var(--blue));font-size:23px;font-weight:800;overflow:hidden}
+    .service-icon img{width:100%;height:100%;padding:5px;object-fit:contain}.service-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.service-icon.brand-logo{background:transparent;border-radius:0}.service-icon.brand-logo svg{width:38px;height:38px}.service-card h3{margin:0;font-size:16px;font-weight:700;line-height:1.25}.service-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+    .card-link{margin-top:auto;align-self:flex-end;color:#2872c8;font-size:13px;font-weight:750}.card-link::after{content:" ↗"}.service-card:hover .card-link{color:#1557a5;text-decoration:underline}
     .split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(350px,1fr);gap:18px}
-    .panel{height:92px;background:linear-gradient(135deg,#fff,#f8fbff);border:1px solid var(--line);border-radius:15px;padding:15px 18px;box-shadow:var(--shadow)}
-    .quick-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
-    .quick-links a{display:inline-flex;align-items:center;min-height:40px;border:1px solid #a9c6ee;border-radius:9px;padding:8px 14px;color:#195dab;text-decoration:none;font-size:13px;font-weight:750;background:#fbfdff;transition:.18s ease}
-    .quick-links a:hover{background:#edf5ff;border-color:#6fa2e5;transform:translateY(-1px)}
-    .compliance-card{height:92px;min-height:92px;padding:13px 18px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-content:center}
-    .compliance-card .card-top{display:contents}.compliance-card .service-icon{grid-row:1/3}.compliance-card p{grid-column:2}.compliance-card h3{align-self:end;margin-bottom:4px}
-    .environment{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .environment-item{min-width:0;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
-    .environment-icon{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;align-self:center;justify-self:center;background:#edf4fd;color:#3478d4}
-    .environment-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .environment-copy{min-width:0}.environment-item strong{display:block;font-size:13px;margin-bottom:5px}.environment-item span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
-    footer{padding:18px;text-align:center;background:#285b96;color:#fff;border-top:3px solid #e8b72c;font-weight:650}
+    .panel{min-height:92px;padding:15px 18px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,#fff,#f8fbff);box-shadow:var(--shadow)}
+    .quick-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.quick-links a{min-height:40px;padding:8px 14px;display:inline-flex;align-items:center;border:1px solid #a9c6ee;border-radius:9px;background:#fbfdff;color:#195dab;font-size:13px;font-weight:750;text-decoration:none;transition:.18s ease}.quick-links a:hover{border-color:#6fa2e5;background:#edf5ff;transform:translateY(-1px)}
+    .compliance-card{min-height:92px;padding:13px 18px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-content:center}.compliance-card .card-top{display:contents}.compliance-card .service-icon{grid-row:1/3}.compliance-card h3{margin-bottom:4px;align-self:end}.compliance-card p{grid-column:2}
+    .environment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.environment-item{min-width:0;padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:13px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+    .environment-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;background:#edf4fd;color:var(--blue)}.environment-icon img{width:30px;height:30px;object-fit:contain}.environment-copy{min-width:0}.environment-copy strong{display:block;margin-bottom:5px;font-size:13px}.environment-copy span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+    footer{padding:18px;border-top:3px solid #e8b72c;background:#285b96;color:#fff;text-align:center;font-weight:650}footer a{color:#fff}
     @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:760px){.brand{padding:14px 18px}.brand h1{font-size:19px}main{padding:20px 16px}.grid{grid-template-columns:repeat(2,1fr)}.split,.environment{grid-template-columns:1fr}.section-title{white-space:normal}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.service-card{min-height:140px}}
@@ -67,51 +46,52 @@
   </header>
 
   <main>
-    <section class="section identity-section">
-      <h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8M12 6a5 5 0 0 0-5 5c0 4-1 6-2 8M12 9a2 2 0 0 0-2 2c0 5-1 8-2 10M15 5a7 7 0 0 1 4 6c0 5 1 7 2 8M14 10c0 6 1 9 2 11M12 14c0 3-.3 5-1 7"/></svg></span>Applications</h2>
+    <section class="section">
+      <h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8M12 6a5 5 0 0 0-5 5c0 4-1 6-2 8M12 9a2 2 0 0 0-2 2c0 5-1 8-2 10M15 5a7 7 0 0 1 4 6c0 5 1 7 2 8M14 10c0 6 1 9 2 11"/></svg></span>Applications</h2>
       <div class="grid">
-        <a class="service-card" href="https://prereg.mosip-sandbox.svgdev.net/pre-registration-ui/" target="_blank"><div class="card-top"><span class="service-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg></span><h3>Pre-registration</h3></div><p>Pre-registration and document capture portal</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://regclient.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon" style="--icon:#08a5a5;--icon-bg:#e8fbfa"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1.5"/><circle cx="8" cy="10" r="2.5"/><path d="M4.5 17a3.5 3.5 0 0 1 7 0M14 9h5M14 13h5M14 17h3"/></svg></span><h3>Registration Client</h3></div><p>Registration and enrollment client</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://resident.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon" style="--icon:#8149d8;--icon-bg:#f3ecff"><svg viewBox="0 0 24 24"><rect x="3" y="2.5" width="18" height="19" rx="2"/><circle cx="12" cy="9" r="3.5"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/></svg></span><h3>Resident</h3></div><p>Resident portal and self services</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://admin.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 4.8-3.2 8.2-8 10-4.8-1.8-8-5.2-8-10V6z"/><path d="M12 3v18M4.5 11.5h15"/></svg></span><h3>Admin</h3></div><p>MOSIP administration dashboard</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://pmp.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon" style="--icon:#ed8b18;--icon-bg:#fff5e7"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="17" rx="2"/><path d="M9 4.5V2.5h6v2M8 9h8M8 13h8M8 17h6"/></svg></span><h3>PMP</h3></div><p>Partner Management Portal</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://esignet.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon" style="--icon:#6749cf;--icon-bg:#f0edff">eS</span><h3>eSignet</h3></div><p>Secure digital identity and authentication</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://healthservices.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon" style="--icon:#df4569;--icon-bg:#fff0f3"><svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M4 3h4M14 3h4M11 14v2a5 5 0 0 0 5 5h1"/><circle cx="19" cy="19" r="2.5"/></svg></span><h3>Health Services</h3></div><p>Health service application portal</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://prereg.cruiduat.gov.vc/pre-registration-ui/"><div class="card-top"><span class="service-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg></span><h3>Pre-registration</h3></div><p>Pre-registration and document capture portal</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://regclient.cruiduat.gov.vc"><div class="card-top"><span class="service-icon" style="--icon:#08a5a5;--icon-bg:#e8fbfa"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1.5"/><circle cx="8" cy="10" r="2.5"/><path d="M4.5 17a3.5 3.5 0 0 1 7 0M14 9h5M14 13h5M14 17h3"/></svg></span><h3>Registration Client</h3></div><p>Registration and enrollment client</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://resident.cruiduat.gov.vc"><div class="card-top"><span class="service-icon" style="--icon:#8149d8;--icon-bg:#f3ecff"><svg viewBox="0 0 24 24"><rect x="3" y="2.5" width="18" height="19" rx="2"/><circle cx="12" cy="9" r="3.5"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/></svg></span><h3>Resident</h3></div><p>Resident portal and self services</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://admin.cruiduat.gov.vc"><div class="card-top"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 4.8-3.2 8.2-8 10-4.8-1.8-8-5.2-8-10V6z"/><path d="M12 3v18M4.5 11.5h15"/></svg></span><h3>Admin</h3></div><p>MOSIP administration dashboard</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://pmp.cruiduat.gov.vc"><div class="card-top"><span class="service-icon" style="--icon:#ed8b18;--icon-bg:#fff5e7"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="17" rx="2"/><path d="M9 4.5V2.5h6v2M8 9h8M8 13h8M8 17h6"/></svg></span><h3>PMP</h3></div><p>Partner Management Portal</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://esignet.cruiduat.gov.vc"><div class="card-top"><span class="service-icon" style="--icon:#6749cf;--icon-bg:#f0edff">eS</span><h3>eSignet</h3></div><p>Secure digital identity and authentication</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://healthservices.cruiduat.gov.vc"><div class="card-top"><span class="service-icon" style="--icon:#df4569;--icon-bg:#fff0f3"><svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M4 3h4M14 3h4M11 14v2a5 5 0 0 0 5 5h1"/><circle cx="19" cy="19" r="2.5"/></svg></span><h3>Health Services</h3></div><p>Health service application portal</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://"><div class="card-top"><span class="service-icon"><img src="https://api.cruiduat.gov.vc/inji/Inji_wallet.png" alt=""></span><h3>Inji Web</h3></div><p>Digital identity wallet web application</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://"><div class="card-top"><span class="service-icon"><img src="https://api.cruiduat.gov.vc/inji/Inji_wallet.png" alt=""></span><h3>Inji Verify</h3></div><p>Digital credential verification service</p><span class="card-link">Open service</span></a>
       </div>
     </section>
 
-    <section class="section auth-section">
-      <h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>Auth &amp; Security</h2>
-      <div class="grid">
-        <a class="service-card" href="https://iam.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon brand-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h22l11 19-11 19H13L2 24z" style="fill:#34a9bd;stroke:none"/><path d="M18 8h12l9 16-9 16H18L9 24z" style="fill:#18567d;stroke:none"/><path d="M21 12h7l7 12-7 12h-7l-7-12z" style="fill:white;stroke:none"/><path d="m21 17 8 14M29 17l-8 14" style="stroke:#53b6c7;stroke-width:3"/></svg></span><h3>Keycloak</h3></div><p>Identity and access management</p><span class="card-link">Open service</span></a>
-      </div>
-    </section>
-
-    <section class="section infra-section">
+    <section class="section">
       <h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg></span>Infrastructure / Operations</h2>
       <div class="grid">
-        <a class="service-card" href="https://activemq.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon brand-logo" style="--icon:#e84b78"><svg viewBox="0 0 48 48"><path d="m14 4 9 5v10l-9 5-9-5V9zM34 4l9 5v10l-9 5-9-5V9zM24 23l9 5v10l-9 5-9-5V28zM18 21l3 4M30 21l-3 4"/></svg></span><h3>ActiveMQ</h3></div><p>Message broker and queue management</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://kafka.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon brand-logo" style="--icon:#20242a"><svg viewBox="0 0 48 48"><circle cx="18" cy="11" r="5"/><circle cx="18" cy="37" r="5"/><circle cx="35" cy="24" r="5"/><circle cx="18" cy="24" r="5"/><path d="M18 16v3M18 29v3M23 24h7M22 14l9 7M22 34l9-7"/></svg></span><h3>Kafka</h3></div><p>Event streaming platform</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://minio.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon brand-logo" style="--icon:#cf294a"><svg viewBox="0 0 48 48"><path d="M27 3c-9 8-13 19-8 28M27 3c8 9 3 17-8 28M19 31l-3 14M20 28l11-9M19 20l10-8"/><path d="m27 3 3 10-9 6 8 2-10 10"/></svg></span><h3>MinIO</h3></div><p>Object storage service</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://kibana.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon brand-logo"><svg viewBox="0 0 48 48"><path d="M8 5h29L18 27H8z" style="fill:#e94288;stroke:none"/><path d="M8 27h10l19 16H8z" style="fill:#00b4aa;stroke:none"/><path d="m18 27 19-22v38z" style="fill:#263238;stroke:none"/><path d="m18 27 19 16-10-24z" style="fill:#f4d85a;stroke:none;opacity:.75"/></svg></span><h3>Kibana</h3></div><p>Log analytics and visualization</p><span class="card-link">Open service</span></a>
-        <a class="service-card" href="https://smtp.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon" style="--icon:#de7d20;--icon-bg:#fff6e9">✉</span><h3>SMTP</h3></div><p>Email delivery and testing service</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://activemq.cruiduat.gov.vc"><div class="card-top"><span class="service-icon brand-logo" style="--icon:#e84b78"><svg viewBox="0 0 48 48"><path d="m14 4 9 5v10l-9 5-9-5V9zM34 4l9 5v10l-9 5-9-5V9zM24 23l9 5v10l-9 5-9-5V28zM18 21l3 4M30 21l-3 4"/></svg></span><h3>ActiveMQ</h3></div><p>Message broker and queue management</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://kafka.cruiduat.gov.vc"><div class="card-top"><span class="service-icon brand-logo" style="--icon:#20242a"><svg viewBox="0 0 48 48"><circle cx="18" cy="11" r="5"/><circle cx="18" cy="37" r="5"/><circle cx="35" cy="24" r="5"/><circle cx="18" cy="24" r="5"/><path d="M18 16v3M18 29v3M23 24h7M22 14l9 7M22 34l9-7"/></svg></span><h3>Kafka</h3></div><p>Event streaming platform</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://10.181.1.138:8443/"><div class="card-top"><span class="service-icon brand-logo"><img src="images.png" alt="MinIO logo"></span><h3>MinIO</h3></div><p>Object storage service</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://kibana.cruiduat.gov.vc"><div class="card-top"><span class="service-icon brand-logo"><svg viewBox="0 0 48 48"><path d="M8 5h29L18 27H8z" style="fill:#e94288;stroke:none"/><path d="M8 27h10l19 16H8z" style="fill:#00b4aa;stroke:none"/><path d="m18 27 19-22v38z" style="fill:#263238;stroke:none"/><path d="m18 27 19 16-10-24z" style="fill:#f4d85a;stroke:none;opacity:.75"/></svg></span><h3>Kibana</h3></div><p>Log analytics and visualization</p><span class="card-link">Open service</span></a>
+        <a class="service-card" href="https://smtp.cruiduat.gov.vc"><div class="card-top"><span class="service-icon" style="--icon:#de7d20;--icon-bg:#fff6e9">✉</span><h3>SMTP</h3></div><p>Email delivery and testing service</p><span class="card-link">Open service</span></a>
       </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>Auth &amp; Security</h2>
+      <div class="grid"><a class="service-card" href="https://iam.cruiduat.gov.vc"><div class="card-top"><span class="service-icon brand-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h22l11 19-11 19H13L2 24z" style="fill:#34a9bd;stroke:none"/><path d="M18 8h12l9 16-9 16H18L9 24z" style="fill:#18567d;stroke:none"/><path d="M21 12h7l7 12-7 12h-7l-7-12z" style="fill:white;stroke:none"/><path d="m21 17 8 14M29 17l-8 14" style="stroke:#53b6c7;stroke-width:3"/></svg></span><h3>Keycloak</h3></div><p>Identity and access management</p><span class="card-link">Open service</span></a></div>
     </section>
 
     <div class="split section">
-      <section><h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span>Developer / APIs</h2><div class="panel quick-links"><a href="https://api.mosip-sandbox.svgdev.net/.well-known/" target="_blank">.well-known ↗</a><a href="https://api.mosip-sandbox.svgdev.net/inji/" target="_blank">INJI ↗</a><a href="https://api.mosip-sandbox.svgdev.net/mosip-certs/" target="_blank">MOSIP Certs ↗</a></div></section>
-      <section><h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v13h16V7a2 2 0 0 0-2-2h-3M9 3h6v4H9z"/><path d="m8 13 2.5 2.5L16 10"/></svg></span>Compliance &amp; Audit</h2><a class="service-card compliance-card" href="https://compliance.mosip-sandbox.svgdev.net" target="_blank"><div class="card-top"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 4.8-3.2 8.2-8 10-4.8-1.8-8-5.2-8-10V6z"/><path d="M12 3v18M4.5 11.5h15"/></svg></span><h3>Compliance</h3></div><p>Compliance dashboard and reports</p></a></section>
+      <section><h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span>Developer / APIs</h2><div class="panel quick-links"><a href="https://api.cruiduat.gov.vc/.well-known/">.well-known ↗</a><a href="https://api.cruiduat.gov.vc/inji/">INJI ↗</a><a href="https://api.cruiduat.gov.vc/mosip-certs/">MOSIP Certs ↗</a></div></section>
+      <section><h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v13h16V7a2 2 0 0 0-2-2h-3M9 3h6v4H9z"/><path d="m8 13 2.5 2.5L16 10"/></svg></span>Compliance &amp; Audit</h2><a class="service-card compliance-card" href="https://compliance.cruiduat.gov.vc"><div class="card-top"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 4.8-3.2 8.2-8 10-4.8-1.8-8-5.2-8-10V6z"/><path d="M12 3v18M4.5 11.5h15"/></svg></span><h3>Compliance</h3></div><p>Compliance dashboard and reports</p></a></section>
     </div>
 
-    <section class="section environment-section">
+    <section class="section">
       <h2 class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18v-5h12v5M9 13V8h6v5M12 8V4"/><circle cx="12" cy="3" r="1"/></svg></span>Environment Details</h2>
       <div class="environment">
-        <div class="environment-item"><span class="environment-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><div class="environment-copy"><strong>External API</strong><span>https://api.mosip-sandbox.svgdev.net</span></div></div>
-        <div class="environment-item"><span class="environment-icon"><svg viewBox="0 0 24 24"><path d="M8 18H6a4 4 0 0 1 0-8 6 6 0 0 1 11.5-1.5A4.5 4.5 0 0 1 18 18h-2M12 12v9M9 15l3-3 3 3"/></svg></span><div class="environment-copy"><strong>Internal API</strong><span>https://api-internal.mosip-sandbox.svgdev.net</span></div></div>
-        <div class="environment-item"><span class="environment-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><div class="environment-copy"><strong>PostgreSQL</strong><span>postgres.mosip-sandbox.svgdev.net:5432</span></div></div>
+        <div class="environment-item"><span class="environment-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><div class="environment-copy"><strong>External API</strong><span>https://api.cruiduat.gov.vc</span></div></div>
+        <div class="environment-item"><span class="environment-icon"><svg viewBox="0 0 24 24"><path d="M8 18H6a4 4 0 0 1 0-8 6 6 0 0 1 11.5-1.5A4.5 4.5 0 0 1 18 18h-2M12 12v9M9 15l3-3 3 3"/></svg></span><div class="environment-copy"><strong>Internal API</strong><span>https://api-internal.cruiduat.gov.vc</span></div></div>
+        <div class="environment-item"><span class="environment-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><div class="environment-copy"><strong>PostgreSQL</strong><span>postgres.cruiduat.gov.vc:5432</span></div></div>
       </div>
     </section>
   </main>
+
   <footer>© GoSVG - National Identification System</footer>
 </body>
 </html>
